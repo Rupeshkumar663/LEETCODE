@@ -176,7 +176,12 @@ public:
 */
 
 
-/*class Solution {
+/*
+
+//Time Compexity:O(n*n)
+//Space Complexity:O(1)
+//Recursion Approach------------------------
+class Solution {
 public:
     int n;
    int Solve(int i,int prev,vector<int>&nums){
@@ -196,9 +201,9 @@ public:
     }
 };
 
-*/
-
-
+//Time Compexity:O(2^n)
+//Space Complexity:O(n*n)
+//Recursion + Memoization Approach------------------------
 class Solution {
 public:
     int n;
@@ -221,6 +226,26 @@ public:
       n=nums.size();
       memset(dp,-1,sizeof(dp));
      return Solve(0,-1,nums);
+    }
+};
+*/
+
+class Solution {
+public:
+    int lengthOfLIS(vector<int>& nums){
+     int n=nums.size();
+     if(n<=1) return n;
+      vector<int>dp(n,1);
+      int result=0;
+      for(int i=1;i<n;i++){
+        for(int j=0;j<i;j++){
+            if(nums[i]>nums[j]){
+                dp[i]=max(dp[i],dp[j]+1);
+            }
+            result=max(result,dp[i]);
+        }
+      }
+      return result;
     }
 };
 
