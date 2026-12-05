@@ -1,3 +1,5 @@
+//Time COmplexity: O(n)
+//Space Complexity: O(n)
 class Solution {
 public:
     string resultingString(string s) {
