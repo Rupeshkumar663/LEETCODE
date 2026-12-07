@@ -1,3 +1,5 @@
+//Time Complexity: O(n)
+//By Greedy Approach--------------------------------
 class Solution {
 public:
     int minimumBuckets(string hamsters) {
