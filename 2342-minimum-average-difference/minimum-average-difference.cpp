@@ -1,5 +1,6 @@
 //Time Complexity: O(n)
 //Space Compelxity: O(n)
+//Two Pointer Approach--------------------------
 class Solution {
 public:
     int minimumAverageDifference(vector<int>& nums) {
