@@ -1,3 +1,5 @@
+//Time Complexity: O(n)
+//Space Compelxity: O(n)
 class Solution {
 public:
     int minimumAverageDifference(vector<int>& nums) {
