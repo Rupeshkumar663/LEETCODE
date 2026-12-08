@@ -106,7 +106,7 @@ public:
       }
        return result;
     }
-};*/
+};
 
 class Solution {
 public:
@@ -122,12 +122,42 @@ public:
                 j++;
             }
             ss.erase(s[j]);
-                j++;
+             j++;
         }
         ss.insert(s[i]);
         maxi=max(maxi,(int)ss.size());
         i++;
       }
       return maxi;
+    }
+};
+
+*/
+
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+      int n=s.size();
+      unordered_set<char>ss;
+      int result=0;
+      int i=0,j=0;
+      while(j<n){
+        if(ss.find(s[j])!=ss.end()){
+            break;
+        }
+        ss.insert(s[j]);
+        j++;
+      }
+      result=max(result,j-i);
+      while(j<n){
+         while(ss.find(s[j])!=ss.end()){
+            ss.erase(s[i]);
+            i++;
+         }
+         ss.insert(s[j]);
+        result=max(result,(int)ss.size());
+        j++;
+      }
+      return result;
     }
 };
