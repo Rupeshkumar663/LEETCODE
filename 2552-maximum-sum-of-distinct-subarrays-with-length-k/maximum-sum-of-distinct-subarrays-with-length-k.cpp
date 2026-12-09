@@ -96,7 +96,7 @@ public:
     }
 };*/
 
-class Solution {
+/*class Solution {
 public:
     long long maximumSubarraySum(vector<int>& nums, int k) {
         int n=nums.size();
@@ -122,5 +122,34 @@ public:
             }
          }
          return maxi;
+    }
+};*/
+
+class Solution {
+public:
+    long long maximumSubarraySum(vector<int>& nums, int k) {
+        int n=nums.size();
+        long long result=0;
+        long long sum=0;
+        unordered_set<int>s;
+        int i=0;
+        int j=0;
+        while(j<n){
+            while(s.find(nums[j])!=s.end()){
+                sum-=(int)nums[i];
+                s.erase(nums[i]);
+                i++;
+            }
+            s.insert(nums[j]);
+            sum+=(int)nums[j];
+            j++;
+            if(s.size()==k){
+                result=max(result,sum);
+                sum-=(int)nums[i];
+                s.erase(nums[i]);
+                i++;
+            }
+        }
+      return result;
     }
 };
