@@ -1,4 +1,5 @@
-
+//Time Complexity: O(m+n)
+//Space Complexity: O(1)
 class Solution {
 public:
     bool canMakeSubsequence(string s, string t) {
